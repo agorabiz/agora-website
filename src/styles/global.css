@@ -141,3 +141,6 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
   section { padding: 40px 0; }
   .info-table th { width: 36%; }
 }
+
+/* 実績カードの詳細リンク */
+.more { margin: 16px 0 0; font-weight: 600; }

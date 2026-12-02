@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { achievements } from '../../data/achievements';
+
+export function getStaticPaths() {
+  return achievements.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props;
+---
+<Base title={a.title} description={`${a.industry}における${a.title}の実績です。`}>
+  <section class="alt">
+    <div class="container prose">
+      <p class="eyebrow">TRACK RECORD</p>
+      <h1>{a.title}</h1>
+      <p class="meta">業界：{a.industry}　／　コミュニケーション：{a.communication}</p>
+      <p class="lead">{a.system}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container prose">
+      <h2>プロジェクトの目的</h2>
+      <p>{a.detail.purpose}</p>
+
+      <h2>課題</h2>
+      <ul>
+        {a.detail.challenges.map((c) => <li>{c}</li>)}
+      </ul>
+
+      <h2>弊社の役割</h2>
+      <ul>
+        {a.detail.roles.map((r) => <li>{r}</li>)}
+      </ul>
+
+      <h2>成果</h2>
+      <ul>
+        {a.detail.results.map((r) => <li>{r}</li>)}
+      </ul>
+
+      <h2>クライアント様からの評価</h2>
+      <p>{a.detail.evaluation}</p>
+
+      <p class="back"><a href="/achievements/">← 実績一覧に戻る</a></p>
+      <p><a class="btn" href="/contact/">ご相談・お問い合わせ</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .back { margin-top: 40px; }
+</style>
