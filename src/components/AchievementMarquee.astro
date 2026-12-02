@@ -13,16 +13,22 @@ import { achievements } from '../data/achievements';
     <ul class="track">
       {achievements.map((a) => (
         <li class="card achv-card">
-          <p class="meta">業界：{a.industry}</p>
-          <h3>{a.title}</h3>
-          <p class="achv-result"><span>成果</span>{a.result}</p>
+          <a class="achv-link" href={`/achievements/${a.slug}/`}>
+            <p class="meta">業界：{a.industry}</p>
+            <h3>{a.title}</h3>
+            <p class="achv-result"><span>成果</span>{a.result}</p>
+            <span class="achv-cta">詳細を見る →</span>
+          </a>
         </li>
       ))}
       {achievements.map((a) => (
         <li class="card achv-card" aria-hidden="true">
-          <p class="meta">業界：{a.industry}</p>
-          <h3>{a.title}</h3>
-          <p class="achv-result"><span>成果</span>{a.result}</p>
+          <a class="achv-link" href={`/achievements/${a.slug}/`} tabindex="-1">
+            <p class="meta">業界：{a.industry}</p>
+            <h3>{a.title}</h3>
+            <p class="achv-result"><span>成果</span>{a.result}</p>
+            <span class="achv-cta">詳細を見る →</span>
+          </a>
         </li>
       ))}
     </ul>
@@ -53,9 +59,34 @@ import { achievements } from '../data/achievements';
     flex: none;
     width: 320px;
     margin-right: 20px;
-    padding: 20px 22px;
+    padding: 0;
     min-height: 160px;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
+  .achv-link {
+    display: block;
+    height: 100%;
+    padding: 20px 22px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+  }
+  .achv-card:hover,
+  .achv-card:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 6px 18px rgba(15, 111, 174, 0.15);
+  }
+  .achv-card:hover h3,
+  .achv-card:focus-within h3 { color: var(--color-accent); }
+  .achv-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .achv-cta {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+  .achv-card h3 { transition: color 0.2s; }
   .achv-card h3 { font-size: 1.02rem; line-height: 1.5; }
   .achv-result { margin: 10px 0 0; font-size: 0.92rem; color: var(--color-text); }
   .achv-result span {
