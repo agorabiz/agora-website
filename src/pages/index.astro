@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import AchievementMarquee from '../components/AchievementMarquee.astro';
 
 const formatDate = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -43,6 +44,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
       <p><a href="/services/">事業内容の詳細 →</a></p>
     </div>
   </section>
+
+  <AchievementMarquee />
 
   <section>
     <div class="container">

@@ -1,0 +1,86 @@
+---
+import { achievements } from '../data/achievements';
+
+// 無限に流すため、同じ内容を2セット並べる（2セット目は読み上げ対象外）
+---
+<section class="achv-marquee">
+  <div class="container">
+    <p class="eyebrow">ACHIEVEMENTS</p>
+    <h2>実績</h2>
+  </div>
+
+  <div class="track-wrap">
+    <ul class="track">
+      {achievements.map((a) => (
+        <li class="card achv-card">
+          <p class="meta">業界：{a.industry}</p>
+          <h3>{a.title}</h3>
+          <p class="achv-result"><span>成果</span>{a.result}</p>
+        </li>
+      ))}
+      {achievements.map((a) => (
+        <li class="card achv-card" aria-hidden="true">
+          <p class="meta">業界：{a.industry}</p>
+          <h3>{a.title}</h3>
+          <p class="achv-result"><span>成果</span>{a.result}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="container">
+    <p class="achv-more"><a href="/achievements/">実績の詳細 →</a></p>
+  </div>
+</section>
+
+<style>
+  .achv-marquee { padding: 56px 0 48px; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .achv-marquee h2 { margin-bottom: 8px; }
+
+  .track-wrap { overflow: hidden; margin: 24px 0 8px; }
+  .track {
+    display: flex;
+    width: max-content;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    animation: achv-scroll 50s linear infinite;
+  }
+  .track-wrap:hover .track,
+  .track-wrap:focus-within .track { animation-play-state: paused; }
+
+  .achv-card {
+    flex: none;
+    width: 320px;
+    margin-right: 20px;
+    padding: 20px 22px;
+    min-height: 160px;
+  }
+  .achv-card h3 { font-size: 1.02rem; line-height: 1.5; }
+  .achv-result { margin: 10px 0 0; font-size: 0.92rem; color: var(--color-text); }
+  .achv-result span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 2px;
+  }
+
+  .achv-more { margin: 20px 0 0; }
+
+  @keyframes achv-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 600px) {
+    .achv-card { width: 270px; }
+  }
+
+  /* 動きを減らす設定の利用者には、自動で流さず横スクロールで表示 */
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    .track-wrap { overflow-x: auto; }
+    .track li[aria-hidden="true"] { display: none; }
+  }
+</style>
