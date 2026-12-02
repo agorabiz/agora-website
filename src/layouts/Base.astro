@@ -26,7 +26,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={siteName} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/icon-96x96.png" />
   </head>
   <body>
     <Header />
