@@ -173,3 +173,24 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .lang-switch a:hover { color: var(--color-accent); }
 .lang-switch a.active { color: var(--color-accent); font-weight: 700; }
 .header-main { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-height: 48px; }
+
+/* トップのビジュアル（背景画像）。文字部分は白の半透明パネルで読みやすくする */
+.hero {
+  padding: 0;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  background: url('/images/hero.jpg') center / cover no-repeat;
+}
+.hero .container { width: 100%; }
+.hero-panel {
+  max-width: 640px;
+  padding: 36px 40px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 600px) {
+  .hero { min-height: 440px; }
+  .hero-panel { padding: 24px 22px; }
+}
