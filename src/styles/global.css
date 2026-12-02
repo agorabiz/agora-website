@@ -147,7 +147,16 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .more { margin: 16px 0 0; font-weight: 600; }
 
 /* 実績カードのホバー（白 → 薄い青、枠線・影をアクセントカラーに） */
-.achv-card { transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.achv-card { position: relative; transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+/* カード内のリンクを、カード全体に広げる（どこをクリックしても移動） */
+.achv-card .more a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.achv-card .more a:focus-visible { outline: none; }
+.achv-card:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .achv-card:hover,
 .achv-card:focus-within {
   background: #edf5fa;
