@@ -1,33 +1,44 @@
 ---
 import { achievements } from '../data/achievements';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'ja' } = Astro.props;
+const t = ui[lang].marquee;
+const base = lang === 'en' ? '/en' : '';
+// 言語ごとの表示内容（英語版がない場合は日本語）
+const items = achievements.map((a) => ({ slug: a.slug, ...(lang === 'en' ? a.en : a) }));
 
 // 無限に流すため、同じ内容を2セット並べる（2セット目は読み上げ対象外）
 ---
 <section class="achv-marquee">
   <div class="container">
-    <p class="eyebrow">ACHIEVEMENTS</p>
-    <h2>実績</h2>
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2>{t.title}</h2>
   </div>
 
   <div class="track-wrap">
     <ul class="track">
-      {achievements.map((a) => (
+      {items.map((a) => (
         <li class="card achv-card">
-          <a class="achv-link" href={`/achievements/${a.slug}/`}>
-            <p class="meta">業界：{a.industry}</p>
+          <a class="achv-link" href={`${base}/achievements/${a.slug}/`}>
+            <p class="meta">{t.industry}{a.industry}</p>
             <h3>{a.title}</h3>
-            <p class="achv-result"><span>成果</span>{a.result}</p>
-            <span class="achv-cta">詳細を見る →</span>
+            <p class="achv-result"><span>{t.result}</span>{a.result}</p>
+            <span class="achv-cta">{t.viewDetails}</span>
           </a>
         </li>
       ))}
-      {achievements.map((a) => (
+      {items.map((a) => (
         <li class="card achv-card" aria-hidden="true">
-          <a class="achv-link" href={`/achievements/${a.slug}/`} tabindex="-1">
-            <p class="meta">業界：{a.industry}</p>
+          <a class="achv-link" href={`${base}/achievements/${a.slug}/`} tabindex="-1">
+            <p class="meta">{t.industry}{a.industry}</p>
             <h3>{a.title}</h3>
-            <p class="achv-result"><span>成果</span>{a.result}</p>
-            <span class="achv-cta">詳細を見る →</span>
+            <p class="achv-result"><span>{t.result}</span>{a.result}</p>
+            <span class="achv-cta">{t.viewDetails}</span>
           </a>
         </li>
       ))}
@@ -35,7 +46,7 @@ import { achievements } from '../data/achievements';
   </div>
 
   <div class="container">
-    <p class="achv-more"><a href="/achievements/">実績の詳細 →</a></p>
+    <p class="achv-more"><a href={`${base}/achievements/`}>{t.more}</a></p>
   </div>
 </section>
 

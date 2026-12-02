@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { achievements } from '../../data/achievements';
+---
+<Base
+  title="Track Record"
+  description="Track record of system development and implementation support by Agora Inc."
+  lang="en"
+>
+  <section class="alt">
+    <div class="container">
+      <p class="eyebrow">TRACK RECORD</p>
+      <h1>Track Record</h1>
+      <p class="lead">An overview of our projects. Company and client names are not disclosed.<br />We can also support cross-border projects in both Japanese and English.</p>
+
+      <div class="grid cols-2">
+        {achievements.map((a) => (
+          <div class="card achv-card">
+            <p class="meta">Industry: {a.en.industry}</p>
+            <h3>{a.en.title}</h3>
+            <dl class="case">
+              <dt>System</dt>
+              <dd>{a.en.system}</dd>
+              <dt>Result</dt>
+              <dd>{a.en.result}</dd>
+              <dt>Communication</dt>
+              <dd>{a.en.communication}</dd>
+            </dl>
+            <p class="more"><a href={`/en/achievements/${a.slug}/`}>View details →</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container prose">
+      <p><a class="btn" href="/en/contact/">Contact us</a></p>
+    </div>
+  </section>
+</Base>

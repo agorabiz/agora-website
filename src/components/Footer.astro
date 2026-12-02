@@ -1,12 +1,23 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const base = lang === 'en' ? '/en' : '';
+---
 <footer class="site-footer">
   <div class="container">
     <div>
-      <strong>Agora株式会社</strong><br />
-      〒150-0012 東京都渋谷区広尾1丁目2番地1号 ヒカリビル4階
+      <strong>{t.companyName}</strong><br />
+      {t.footer.address}
     </div>
     <div>
-      <a href="/privacy/">プライバシーポリシー</a><br />
-      © Agora Inc. All rights reserved.
+      <a href={`${base}/privacy/`}>{t.footer.privacy}</a><br />
+      {t.footer.copyright}
     </div>
   </div>
 </footer>

@@ -1,13 +1,33 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  jaHref: string;
+  enHref: string;
+}
+
+const { lang, jaHref, enHref } = Astro.props;
+const t = ui[lang];
+const base = lang === 'en' ? '/en' : '';
+---
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="/"><img src="/images/logo.png" alt="Agora株式会社" width="2160" height="580" /></a>
-    <nav class="nav" aria-label="メインナビゲーション">
-      <a href="/services/">事業内容</a>
-      <a href="/achievements/">実績</a>
-      <a href="/about/">会社概要</a>
-      <a href="/news/">ニュース</a>
-      <a href="/blog/">ブログ</a>
-      <a href="/contact/">お問い合わせ</a>
-    </nav>
+    <div class="lang-switch" aria-label="Language / 言語">
+      <a href={jaHref} lang="ja" class={lang === 'ja' ? 'active' : undefined} aria-current={lang === 'ja' ? 'true' : undefined}>{ui.ja.lang.jp}</a>
+      <span aria-hidden="true">|</span>
+      <a href={enHref} lang="en" class={lang === 'en' ? 'active' : undefined} aria-current={lang === 'en' ? 'true' : undefined}>{ui.en.lang.en}</a>
+    </div>
+    <div class="header-main">
+      <a class="logo" href={`${base}/`}><img src="/images/logo.png" alt={t.logoAlt} width="2160" height="580" /></a>
+      <nav class="nav" aria-label={t.navLabel}>
+        <a href={`${base}/services/`}>{t.nav.services}</a>
+        <a href={`${base}/achievements/`}>{t.nav.achievements}</a>
+        <a href={`${base}/about/`}>{t.nav.about}</a>
+        <a href={`${base}/news/`}>{t.nav.news}</a>
+        <a href={`${base}/blog/`}>{t.nav.blog}</a>
+        <a href={`${base}/contact/`}>{t.nav.contact}</a>
+      </nav>
+    </div>
   </div>
 </header>

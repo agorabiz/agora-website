@@ -163,3 +163,11 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
   border-color: var(--color-accent);
   box-shadow: 0 6px 18px rgba(15, 111, 174, 0.15);
 }
+
+/* ヘッダー：言語切替（上段）＋ロゴ・ナビ（下段） */
+.site-header .container { display: block; min-height: 0; padding-top: 6px; padding-bottom: 12px; }
+.lang-switch { text-align: right; font-size: 0.8rem; color: var(--color-muted); margin-bottom: 2px; }
+.lang-switch a { color: var(--color-muted); text-decoration: none; padding: 0 4px; }
+.lang-switch a:hover { color: var(--color-accent); }
+.lang-switch a.active { color: var(--color-accent); font-weight: 700; }
+.header-main { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-height: 48px; }

@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { achievements } from '../../../data/achievements';
+
+export function getStaticPaths() {
+  return achievements.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props;
+const t = a.en;
+---
+<Base title={t.title} description={`${t.industry}: ${t.title}.`} lang="en">
+  <section class="alt">
+    <div class="container prose">
+      <p class="eyebrow">TRACK RECORD</p>
+      <h1>{t.title}</h1>
+      <p class="meta">Industry: {t.industry}　／　Communication: {t.communication}</p>
+      <p class="lead">{t.system}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container prose">
+      <h2>Project Purpose</h2>
+      <p>{t.detail.purpose}</p>
+
+      <h2>Challenges</h2>
+      <ul>
+        {t.detail.challenges.map((c) => <li>{c}</li>)}
+      </ul>
+
+      <h2>Our Role</h2>
+      <ul>
+        {t.detail.roles.map((r) => <li>{r}</li>)}
+      </ul>
+
+      <h2>Results</h2>
+      <ul>
+        {t.detail.results.map((r) => <li>{r}</li>)}
+      </ul>
+
+      <p class="back"><a href="/en/achievements/">← Back to Track Record</a></p>
+      <p><a class="btn" href="/en/contact/">Contact us</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .back { margin-top: 40px; }
+</style>

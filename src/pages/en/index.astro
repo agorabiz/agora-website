@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import AchievementMarquee from '../../components/AchievementMarquee.astro';
+import { getCollection } from 'astro:content';
+
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+
+const news = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base
+  title="Agora Inc."
+  description="Agora Inc. provides system development and IT consulting."
+  lang="en"
+>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">SYSTEM DEVELOPMENT & IT CONSULTING</p>
+      <h1>Technology that supports your next step in business.</h1>
+      <p class="lead">
+        Agora Inc. helps solve our clients’ challenges through system development and IT consulting.
+      </p>
+      <p><a class="btn" href="/en/contact/">Contact Us</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <p class="eyebrow">SERVICES</p>
+      <h2>Services</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>System Development</h3>
+          <p>From requirements definition and design to implementation and maintenance, we build systems that fit your goals.</p>
+        </div>
+        <div class="card">
+          <h3>IT Consulting</h3>
+          <p>We analyze your current business and IT landscape, and consider the direction for adoption and improvement together.</p>
+        </div>
+      </div>
+      <p><a href="/en/services/">Learn more about our services →</a></p>
+    </div>
+  </section>
+
+  <AchievementMarquee lang="en" />
+
+  <section>
+    <div class="container">
+      <p class="eyebrow">NEWS</p>
+      <h2>News</h2>
+      {news.length === 0 && <p>There are no news items at the moment.</p>}
+      <ul class="list">
+        {news.map((item) => (
+          <li>
+            <span class="meta">{formatDate(item.data.date)}</span><br />
+            <a href={`/en/news/${item.id}/`}>{item.data.title}</a>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/en/news/">All news →</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <p class="eyebrow">BLOG</p>
+      <h2>Blog</h2>
+      {posts.length === 0 && <p>There are no articles at the moment.</p>}
+      <ul class="list">
+        {posts.map((item) => (
+          <li>
+            <span class="meta">{formatDate(item.data.date)}</span><br />
+            <a href={`/en/blog/${item.id}/`}>{item.data.title}</a>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/en/blog/">All articles →</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// 英語版フォームのURL（現在は日本語版のフォームを表示しています）
+const FORM_EMBED_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdtLwTDac0McqZsKP8cdXIrf6Gk15G6NULJKDCGH8c8ME59Cg/viewform?embedded=true';
+---
+<Base title="Contact" description="Contact Agora Inc. for system development and IT consulting." lang="en">
+  <section>
+    <div class="container prose">
+      <p class="eyebrow">CONTACT</p>
+      <h1>Contact</h1>
+      <p>For inquiries about system development and IT consulting, please use the form below.</p>
+      <iframe
+        class="form-embed"
+        src={FORM_EMBED_URL}
+        title="Contact form"
+        loading="lazy"
+      >Loading…</iframe>
+    </div>
+  </section>
+</Base>
