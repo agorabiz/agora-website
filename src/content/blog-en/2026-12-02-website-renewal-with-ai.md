@@ -1,5 +1,5 @@
 ---
-title: "How a Non-Engineer Built a Free-to-Run Website in 3 Hours with AI"
+title: "The Story of a Non-Engineer Rebuilding Our Website Together with AI"
 date: 2026-12-02
 summary: "We renewed our website through conversation with Claude Code, an AI coding tool. Here is how a non-engineer was able to bring it to life, and how quickly it came together."
 draft: false
