@@ -95,6 +95,11 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .prose h2 { margin-top: 40px; }
 .prose p, .prose li { font-size: 1rem; }
 
+/* 実績カード */
+.case { margin: 12px 0 0; }
+.case dt { font-size: 0.8rem; color: var(--color-accent); font-weight: 700; margin-top: 12px; }
+.case dd { margin: 2px 0 0; font-size: 0.95rem; color: var(--color-text); }
+
 /* 会社概要テーブル */
 .info-table { width: 100%; border-collapse: collapse; background: var(--color-bg); }
 .info-table th, .info-table td {
