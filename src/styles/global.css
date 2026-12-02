@@ -89,6 +89,8 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .list li { border-bottom: 1px solid var(--color-border); padding: 16px 0; }
 .list li a { text-decoration: none; color: var(--color-text); font-weight: 600; }
 .list .meta { color: var(--color-muted); font-size: 0.85rem; }
+.list li a { transition: color 0.2s; }
+.list li a:hover { color: var(--color-accent); }
 
 /* 記事本文 */
 /* 本文は読みやすい幅（720px）に抑え、見出しとの左端はページ共通の位置にそろえる */
