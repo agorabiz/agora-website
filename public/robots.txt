@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agorabiz.co.jp/sitemap-index.xml

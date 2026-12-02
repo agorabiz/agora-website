@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const items = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base title="ブログ" description="Agora株式会社の活動や技術に関する記事の一覧です。">
+  <section>
+    <div class="container prose">
+      <p class="eyebrow">BLOG</p>
+      <h1>ブログ</h1>
+      {items.length === 0 && <p>現在、掲載中の記事はありません。</p>}
+      <ul class="list">
+        {items.map((item) => (
+          <li>
+            <span class="meta">{formatDate(item.data.date)}</span><br />
+            <a href={`/blog/${item.id}/`}>{item.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+
+const news = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base
+  title="Agora株式会社"
+  description="Agora株式会社はシステム開発・ITコンサルティングを行っています。"
+>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">SYSTEM DEVELOPMENT & IT CONSULTING</p>
+      <h1>技術で、ビジネスの次の一歩を支える。</h1>
+      <p class="lead">
+        Agora株式会社は、システム開発とITコンサルティングを通じて、お客様の課題解決をお手伝いします。
+      </p>
+      <p><a class="btn" href="/contact/">お問い合わせ</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <p class="eyebrow">SERVICES</p>
+      <h2>事業内容</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>システム開発</h3>
+          <p>要件定義から設計・実装・保守まで、目的に合ったシステムを開発します。</p>
+        </div>
+        <div class="card">
+          <h3>ITコンサルティング</h3>
+          <p>業務とITの両面から現状を整理し、導入・改善の方向性を一緒に検討します。</p>
+        </div>
+      </div>
+      <p><a href="/services/">事業内容の詳細 →</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <p class="eyebrow">NEWS</p>
+      <h2>ニュース</h2>
+      {news.length === 0 && <p>現在、掲載中のニュースはありません。</p>}
+      <ul class="list">
+        {news.map((item) => (
+          <li>
+            <span class="meta">{formatDate(item.data.date)}</span><br />
+            <a href={`/news/${item.id}/`}>{item.data.title}</a>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/news/">ニュース一覧 →</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <p class="eyebrow">BLOG</p>
+      <h2>ブログ</h2>
+      {posts.length === 0 && <p>現在、掲載中の記事はありません。</p>}
+      <ul class="list">
+        {posts.map((item) => (
+          <li>
+            <span class="meta">{formatDate(item.data.date)}</span><br />
+            <a href={`/blog/${item.id}/`}>{item.data.title}</a>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/blog/">ブログ一覧 →</a></p>
+    </div>
+  </section>
+</Base>
