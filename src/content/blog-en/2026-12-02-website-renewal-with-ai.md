@@ -17,6 +17,12 @@ The structure is as follows:
 
 Because we built it within a GitHub repository, no server or CMS contract is required, and we can operate the site free of charge.
 
+Many websites use a CMS (content management system), but this time we chose a static site with only the features we needed. The fewer parts there are to manage, the more confidently the site can be operated.
+
+Updating articles is also straightforward. We describe the content to the AI, an article file is created, and it is published once we have checked it. The process continues without needing to learn specialized operations.
+
+The Japanese and English versions are created at the same time, with the same content. This is so that the same information reaches our overseas business partners as well.
+
 What impressed me most was the speed. From planning through to creating both the Japanese and English versions took three hours. Given how many meetings and orders the traditional approach involves, I was genuinely surprised.
 
 Of course, AI did not decide everything for us. What kind of website we want, which track record to show, and what words to use to convey our message are decisions that people must make. AI was the partner that turned those decisions into reality quickly.
