@@ -91,7 +91,8 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .list .meta { color: var(--color-muted); font-size: 0.85rem; }
 
 /* 記事本文 */
-.prose { max-width: 720px; }
+/* 本文は読みやすい幅（720px）に抑え、見出しとの左端はページ共通の位置にそろえる */
+.prose > * { max-width: 720px; }
 .prose h2 { margin-top: 40px; }
 .prose p, .prose li { font-size: 1rem; }
 

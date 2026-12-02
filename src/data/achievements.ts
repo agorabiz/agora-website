@@ -5,7 +5,6 @@ export interface AchievementDetail {
   challenges: string[];
   roles: string[];
   results: string[];
-  evaluation: string;
 }
 
 export interface Achievement {
@@ -17,9 +16,6 @@ export interface Achievement {
   communication: string;
   detail: AchievementDetail;
 }
-
-// 評価コメントを頂けていない案件の表記
-const EVALUATION_PENDING = '評価コメントは準備中です。';
 
 export const achievements: Achievement[] = [
   {
@@ -48,7 +44,6 @@ export const achievements: Achievement[] = [
         '仕様の不整合を未然に防ぎ、実運用に耐える環境を納品。',
         '既存顧客の組織改編にも迅速に対応し、運用の継続性を確保。',
       ],
-      evaluation: '導入企業から、対応品質について多数の最高評価（評点6）をいただきました。',
     },
   },
   {
@@ -80,7 +75,6 @@ export const achievements: Achievement[] = [
         '英語設計書を最終化し、海外ベンダーとの認識齟齬を解消。',
         '運用移行フェーズにおいて、安定運用（BAU）体制の早期安定化に貢献。',
       ],
-      evaluation: EVALUATION_PENDING,
     },
   },
   {
@@ -110,7 +104,6 @@ export const achievements: Achievement[] = [
         '5ヶ月で、展示会向けデモ製品（全機能の約40%）を開発。',
         'クライアントと開発チームの双方の窓口として機能し、今後の機能追加・改善を円滑に進める体制を構築。',
       ],
-      evaluation: EVALUATION_PENDING,
     },
   },
   {
@@ -143,7 +136,6 @@ export const achievements: Achievement[] = [
         '見積後の製造不可エラーを削減（顧客モデリングの自動修正機能）。',
         '製造情報を暗号化し、データのセキュリティとサプライヤーとの連携を強化。',
       ],
-      evaluation: EVALUATION_PENDING,
     },
   },
   {
@@ -173,7 +165,6 @@ export const achievements: Achievement[] = [
         '既存機能を15件改善（ポイント利用の促進、誤購入の防止、総額表示など）。',
         '担当案件で問い合わせを削減し、法令遵守にも貢献。',
       ],
-      evaluation: EVALUATION_PENDING,
     },
   },
 ];
