@@ -251,7 +251,7 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 
 /* トップのキャッチコピーと補足説明を、PCでは1行に収める（スマートフォンは折り返し） */
 @media (min-width: 900px) {
-  .hero-panel { max-width: 1000px; }
+  .hero-panel { width: fit-content; max-width: 100%; }
   .hero h1 { white-space: nowrap; font-size: 1.55rem; }
   .hero .lead { white-space: nowrap; }
 }
