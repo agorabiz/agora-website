@@ -19,4 +19,15 @@ const blog = defineCollection({
   schema: articleSchema,
 });
 
-export const collections = { news, blog };
+// 英語版の記事（日本語版と同じファイル名で作成する）
+const newsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news-en' }),
+  schema: articleSchema,
+});
+
+const blogEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog-en' }),
+  schema: articleSchema,
+});
+
+export const collections = { news, blog, 'news-en': newsEn, 'blog-en': blogEn };
