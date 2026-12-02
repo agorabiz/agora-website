@@ -1,0 +1,26 @@
+---
+title: "Renewing Our Website Free of Charge Through Conversation with AI"
+date: 2026-12-02
+summary: "We renewed our website through conversation with Claude Code, an AI coding tool. Here is how a non-engineer was able to bring it to life, and how quickly it came together."
+draft: false
+---
+
+We have recently renewed our website. This time, we worked through everything from planning and design to implementation in conversation with Claude Code, an AI coding tool.
+
+I am not an engineer, and I have little programming knowledge. Even so, by describing what I wanted in words and making revisions while checking the screen, I was able to bring the website to life. Track record pages, detail pages, and small adjustments such as button colors and heading alignment were also refined one step at a time through conversation.
+
+The structure is as follows:
+
+- Built as a static site and managed on GitHub
+- Published via GitHub Pages
+- Articles are added simply by adding Markdown files
+
+Because we built it within a GitHub repository, no server or CMS contract is required, and we can operate the site free of charge.
+
+What impressed me most was the speed. From planning through to creating both the Japanese and English versions took three hours. Given how many meetings and orders the traditional approach involves, I was genuinely surprised.
+
+Of course, AI did not decide everything for us. What kind of website we want, which track record to show, and what words to use to convey our message are decisions that people must make. AI was the partner that turned those decisions into reality quickly.
+
+Business systems do not end with their introduction. They create value only when they are used on site over the long term. As with this website, we will continue to value understanding our clients’ operations and accompanying them well beyond implementation.
+
+For questions or consultations, please feel free to use our contact form.
